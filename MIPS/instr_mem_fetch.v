@@ -54,11 +54,11 @@ module instr_mem_fetch(
         end             
         */ 
         
-        always @(posedge clk or negedge reset) begin
-                if (reset) 
+        always @(*) begin
+            if (reset) 
                     data <= 32'd0;
-                else
+            else
                     data <= instr_in[addr[31:0]]; // 2^32          
-            end
+        end
         
 endmodule
