@@ -24,6 +24,7 @@ module fetch(
                 input clk,
                 input rst,
                 input ex_mem_pc_src,
+                input stall,
                 input [31:0] ex_mem_npc,
                 output [31:0] if_id_instr,
                 output [31:0] if_id_npc
@@ -45,6 +46,7 @@ module fetch(
         pc_fetch PC_FETCH( 
             .clk(clk),
             .reset(rst),
+            .enable(!stall),
             .pc_in(pc_mux),
             .pc_out(pc_out)
         );
@@ -66,6 +68,7 @@ module fetch(
         if_id IF_ID( 
             .clk(clk),
             .reset(rst),
+            .enable(!stall),
             .adder_in(pc_plus1),
             .instr_in(instr_data),
             .adder_out(if_id_npc),
