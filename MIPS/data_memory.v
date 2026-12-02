@@ -35,13 +35,17 @@ module data_memory(
             begin 
                 $readmemh("data.txt", DMEM);
             end    
-                      
-        always @(*) 
-            begin 
-                if (mem_read)
-                    read_data <= DMEM[addr[7:0]]; // 256 words, 2^8 = 256
-                if (mem_write)
-                    DMEM[addr[7:0]] <= write_data; // write data into a specific location
-            end      
+            
+        always @(*) begin
+            if (mem_read)
+                read_data = DMEM[addr[7:0]];// 256 words, 2^8 = 256
+            else
+                read_data = 32'd0;
+        end
+
+        always @(posedge clk) begin
+            if (mem_write)
+                DMEM[addr[7:0]] <= write_data;// write data into a specific location
+        end                        
             
 endmodule
