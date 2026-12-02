@@ -35,7 +35,7 @@ module ex_mem(
             output reg  zero,
             output reg [31:0] alu_result,
             output reg [31:0] rdata2out,
-            output reg [6:0] five_bit_muxout
+            output reg [4:0] five_bit_muxout
             );
             
             always @(posedge clk) 
