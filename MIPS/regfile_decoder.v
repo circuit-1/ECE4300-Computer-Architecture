@@ -36,7 +36,7 @@ module regfile_decoder(
                                 // each register (rs, rd, rt) contains 32 bits -> depth is 32-bit
           integer i; 
           
-          always @(posedge clk or negedge rst) 
+          always @(posedge clk) 
             begin
                 if (rst) //resets all registers to 0 when reset triggered
                     begin 
