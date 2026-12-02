@@ -22,6 +22,7 @@
 
 module decoder(
                 input clk_top, rst_top,
+                input stall,
                 input [31:0] if_id_latch, 
                 input RegWrite,
                 input [31:0] mem_wb_write_data,    // WriteRegLocation
@@ -33,6 +34,7 @@ module decoder(
                 output [2:0] id_ex_mem, 
                 output [3:0] id_ex_ex, 
                 output [31:0] id_ex_readdata1, id_ex_readdata2, id_ex_signExt,
+                output [4:0] id_ex_instr_2521,
                 output [4:0] id_ex_instr_2016, id_ex_instr_1511                              
             );
 
@@ -66,6 +68,8 @@ module decoder(
             .readdat1(in_readA),
             .readdat2(in_readB),
             .sign_ext(signex_in),
+            .stall(stall),
+            .instr_bits_25_21(if_id_latch[25:21]),
             .instr_bits_20_16(if_id_latch[20:16]),
             .instr_bits_15_11(if_id_latch[15:11]),
                                                     //outputs
@@ -76,6 +80,7 @@ module decoder(
             .readdat1_out(id_ex_readdata1),
             .readdat2_out(id_ex_readdata2),
             .sign_ext_out(id_ex_signExt),
+            .instr_bits_25_21_out(id_ex_instr_2521),
             .instr_bits_20_16_out(id_ex_instr_2016),
             .instr_bits_15_11_out(id_ex_instr_1511)
                 );  
