@@ -31,21 +31,19 @@ module control_decoder(
                 
         reg [8:0] ctrl;      
        
-        always @(posedge clk or negedge rst) 
-            begin             
-                if (rst) 
-                    begin 
-                        ctrl <= 9'b00_000_0000; 
-                    end 
-                else 
-                    case(opcode)
-                        6'b000_000: ctrl = 9'b10_000_1100; // R-format
-                        6'b100_011: ctrl = 9'b11_010_0001; // LW
-                        6'b101_011: ctrl = 9'b0x_001_x001; // SW
-                        6'b000_100: ctrl = 9'b0x_100_x010; // BEQ
-                        default: ctrl = 9'b00_000_0000; 
-                    endcase 
-            end      
+        always @(*) begin
+            ctrl = 9'b00_000_0000;
+            if (!rst) begin
+                case (opcode)
+                    // {WB, MEM, EX}; EX = {RegDst, ALUOp1, ALUOp0, ALUSrc}
+                    6'b000_000: ctrl = 9'b10_000_1100; // R-format
+                    6'b100_011: ctrl = 9'b11_010_0001; // LW
+                    6'b101_011: ctrl = 9'b00_001_0001; // SW
+                    6'b000_100: ctrl = 9'b00_100_0010; // BEQ
+                    default:    ctrl = 9'b00_000_0000;
+                endcase
+            end
+        end   
             
             /*
             9'b10_000_1100
