@@ -23,15 +23,16 @@
 module pc_fetch(
             input clk,
             input reset,
+            input enable,
             input [31:0] pc_in,
             output reg [31:0] pc_out
             );
             
-        always @(posedge clk or negedge reset) 
+        always @(posedge clk) 
             begin
                 if(reset) 
                     pc_out <= 32'd0;                
-                else  
+                else if(enable)
                     pc_out <= pc_in; 
             end
                
