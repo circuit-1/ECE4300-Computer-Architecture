@@ -1,4 +1,4 @@
-# Lab [Number] — [Lab or Module Title]
+# Lab Full Pipeline
 
 <!--
 Replace every item in square brackets before submitting.
@@ -7,20 +7,22 @@ Keep this README focused on what the design does, how it is used, and how it was
 
 ## Design Scope and Assumptions
 
-- **In scope:** [What this lab implements]
-- **Out of scope:** [What this lab intentionally does not implement]
-- **Assumptions:** [Clock frequency, reset behavior, data width, memory model, or other assumptions]
-- **Limitations:** [Known limitations or simplified behaviors]
+- **In scope:** 5-Stage pipelined MIPS processor (`IF`, `ID`, `EX`, `MEM`, `WB`) supporting R-Type arithmetic/logical instructions (`add`, `sub`, `and`, `or`, `slt`), memory instructions (`lw`, `sw`), and control flow (`beq`)
+- **Out of scope:** Cache hierarchy, floating-point operations, multi-cycle multiply/divide units (`mult`/`div`), and hardware synthesis constraints.
+- **Assumptions:** Synchronous positive-edge-triggered clocking across all pipeline registers, synchronous active-high reset initializing the PC to `0x00000000`, separate single-cycle instruction and data memories, and 32-bit word-aligned addressing.
+- **Limitations:** Memory arrays are preloaded via `instr.mem` and `data.mem` or hardcoded initialization for behavioral simulation only.
 
 ## Requirements
 
 | Requirement | Description | Verification Method |
 |---|---|---|
-| REQ-01 | [The design shall ...] | [Test case, waveform, calculation, or inspection] |
-| REQ-02 | [The design shall ...] | [Test case, waveform, calculation, or inspection] |
-| REQ-03 | [The design shall ...] | [Test case, waveform, calculation, or inspection] |
+| REQ-01 | The processor shall fetch, decode, execute, access memory, and write back 32-bit MIPS instructions across five sequential pipeline stages (`IF`, `ID`, `EX`, `MEM`, `WB`). | Behavioral simulation |
+| REQ-02 | The forwarding unit shall resolve RAW data hazards by forwarding results from the `EX/MEM` and `MEM/WB` pipeline registers to the ALU inputs without stalling. | Testbench execution of dependent ALU sequences |
+| REQ-03 | The control unit and branch logic shall flush incorrect sequential instructions from the pipeline when a `beq` branch condition evaluates as taken. | Testbench branch test cases and PC trace check |
 
 ## Architecture
+
+The processor divides instruction execution into five stages separated by four inter-stage pipeline registers (`IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB`). Control signals are generated in the `ID` stage and propagate alongside the instruction data through each pipeline register until needed.
 
 ### Timing or Behavioral Summary
 
