@@ -23,24 +23,25 @@
 module if_id(
                 input clk,
                 input reset,
+                input enable,
                 input [31:0] adder_in,
                 input [31:0] instr_in,
                 output reg [31:0] adder_out,
                 output reg [31:0] instr_out
                 );
                 
-            always @(posedge clk or negedge reset) 
+            always @(posedge clk)
                 begin
                     if (reset) 
                         begin
                            adder_out <= 32'd0;
                            instr_out <= 32'd0;
                         end 
-                    else 
+                    else if (enable)
                         begin 
                             adder_out <= adder_in; 
                             instr_out <= instr_in; 
                     end
-                end        
+                end      
                         
 endmodule
