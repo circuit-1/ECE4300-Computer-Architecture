@@ -31,6 +31,8 @@ module id_ex(
             input [31:0] readdat1,
             input [31:0] readdat2,
             input [31:0] sign_ext,
+            input stall,
+            input [4:0] instr_bits_25_21,
             input [4:0] instr_bits_20_16,
             input [4:0] instr_bits_15_11,
                                                     //outputs
@@ -41,13 +43,14 @@ module id_ex(
             output reg [31:0] readdat1_out,
             output reg [31:0] readdat2_out,
             output reg [31:0] sign_ext_out,
+            output reg [4:0] instr_bits_25_21_out,
             output reg [4:0] instr_bits_20_16_out,
             output reg [4:0] instr_bits_15_11_out
                 );
 
-            always @(posedge clk or negedge rst)
+            always @(posedge clk)
                 begin
-                    if (rst) 
+                    if (rst || stall)
                         begin
                             wb_out <= 2'd0;
                             mem_out <= 3'd0;
@@ -56,6 +59,7 @@ module id_ex(
                             readdat1_out <= 32'd0;
                             readdat2_out <= 32'd0;
                             sign_ext_out <= 32'd0;
+                            instr_bits_25_21_out <= 5'd0;
                             instr_bits_20_16_out <= 5'd0;
                             instr_bits_15_11_out <= 5'd0;
                         end 
@@ -68,6 +72,7 @@ module id_ex(
                             readdat1_out <= readdat1;
                             readdat2_out <= readdat2;
                             sign_ext_out <= sign_ext;
+                            instr_bits_25_21_out <= instr_bits_25_21;
                             instr_bits_20_16_out <= instr_bits_20_16;
                             instr_bits_15_11_out <= instr_bits_15_11;   
                         end
