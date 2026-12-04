@@ -24,12 +24,12 @@ Computer Architecture
 ### Timing or Behavioral Summary
 Save diagrams in the repository's `images/` folder. Use relative paths so they
 display on GitHub.
-![Timing Diagram](Images/Waveform1.png)
-![Timing Diagram](Images/Waveform2.png)
-![Timing Diagram](Images/Waveform3.png)
-![Timing Diagram](Images/Waveform4.png)
-![Timing Diagram](Images/Waveform5.png)
-![Timing Diagram](Images/Waveform6.png)
+![Timing Diagram](Waveforms/Waveform1.png)
+![Timing Diagram](Waveforms/Waveform2.png)
+![Timing Diagram](Waveforms/Waveform3.png)
+![Timing Diagram](Waveforms/Waveform4.png)
+![Timing Diagram](Waveforms/Waveform5.png)
+![Timing Diagram](Waveforms/Waveform6.png)
 
 ## Implementation
 ### Source Code
@@ -57,7 +57,7 @@ Verification covers:
 - Reset or initialization case
 ### Testbench and Waveform
 Save screenshots and waveform images in the repository's `images/` folder.
-![Testbench or waveform](Images/Waveform1.png)
+![Testbench or waveform](Waveforms/Waveform1.png)
 The testbench source is available [*here*](fetch_tb.v).
 ### Results
 | Test Case | Expected Result | Observed Result | Status |
@@ -79,7 +79,7 @@ The testbench source is available [*here*](fetch_tb.v).
 ```text
 .
 ├── README.md
-├── Images/
+├── Waveforms/
 │ ├── Waveform1.png
 │ ├── Waveform2.png
 │ ├── Waveform3.png
