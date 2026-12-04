@@ -21,20 +21,10 @@
 
 
 module adder_fetch(
-
-            //input clk, 
             input rst,
             input [31:0] pcin,
             output [31:0] pcout
             );
-           
-       /* always @(posedge clk or negedge rst) 
-            begin 
-                if (rst) 
-                    pcout <= 32'h0; 
-                else 
-                    pcout <= pcin + 32'h1; 
-            end
-          */      
+            
         assign pcout = rst ? 32'h0 : (pcin + 32'h1); 
 endmodule
