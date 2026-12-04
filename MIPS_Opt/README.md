@@ -1,11 +1,11 @@
-# Lab Full Pipeline
+# Lab Full Pipeline Optimization
 
 ## Design Scope and Assumptions
 
 - **In scope:** A five-stage pipelined MIPS processor with instruction fetch (`IF`), instruction decode (`ID`), execute (`EX`), memory access (`MEM`), and writeback (`WB`) stages.
 - **Supported instructions:** R-type `add`, `sub`, `and`, `or`, and `slt`; `lw`; `sw`; and `beq`.
 - **Optimization:** Data forwarding from the `EX/MEM` and `MEM/WB` pipeline registers, plus load-use hazard detection and one-cycle stalling.
-- **Out of scope:** Cache hierarchy, floating-point instructions, `mult`/`div`, speculative execution, branch prediction, and hardware synthesis constraints.
+- **Out of scope:** Cache hierarchy, floating-point instructions, `mult`/`div`, speculative execution, and branch prediction
 - **Assumptions:** The design uses positive-edge-triggered pipeline registers, an active-high reset, separate behavioral instruction and data memories, and word-indexed 32-bit addresses. The PC increments by one instruction because the instruction memory is indexed by instruction number rather than byte address.
 - **Limitations:** The memory arrays are initialized with `$readmemb` for behavioral simulation. The current design redirects the PC for taken branches but does not flush instructions that were already fetched before the branch was resolved.
 
